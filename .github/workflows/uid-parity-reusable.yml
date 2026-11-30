@@ -77,7 +77,7 @@ jobs:
     timeout-minutes: 30
     container:
       # v3.118.0 includes document-theme propagation into the native Material 3 preview.
-      image: ghcr.io/yschimke/compose-preview-host@sha256:f47731a6cc51d1953ab1f0a91143f5cf4d3e3f97d6ddf461d907ee728124b5d2
+      image: ghcr.io/yschimke/compose-preview-host@sha256:437ecd872082fa4dded9bbcbed5adf111c15571931b1a68dac14f2df107cccf9
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
