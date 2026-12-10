@@ -45,7 +45,7 @@ jobs:
       # Pinned to the same v5.0.0 commit the sibling repos (compose-ai-tools,
       # meshcore-mobile) run. config-file/manifest-file are passed explicitly
       # (matching the siblings) rather than relying on default resolution.
-      - uses: googleapis/release-please-action@21a2b05a5faf3c5fea4996318c611f7d506ce848 # v5.0.1
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         id: release
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -130,7 +130,7 @@ jobs:
           fi
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.14.0
+          node-version: 26.15.0
           cache: npm
           registry-url: "https://registry.npmjs.org"
       - name: Upgrade npm (OIDC trusted publishing needs >= 11.5.1)
