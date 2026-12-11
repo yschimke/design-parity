@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.18.1](https://github.com/yschimke/design-parity/compare/v1.18.0...v1.18.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update dependency fflate to v0.8.4 ([#680](https://github.com/yschimke/design-parity/issues/680)) ([a0d0bb5](https://github.com/yschimke/design-parity/commit/a0d0bb5097de6b2c7be0abf6578333ff0b0378cf))
+* **deps:** update dependency playwright to v1.65.1 ([#640](https://github.com/yschimke/design-parity/issues/640)) ([ee34619](https://github.com/yschimke/design-parity/commit/ee346196397f345bc67cce02e2372bed21daaa9c))
+* **deps:** update dependency playwright to v1.65.2 ([#676](https://github.com/yschimke/design-parity/issues/676)) ([6a34e6f](https://github.com/yschimke/design-parity/commit/6a34e6f2d2dd00012f979b96061e50dc176c1f0c))
+* **deps:** update dependency playwright to v1.66.0 ([#687](https://github.com/yschimke/design-parity/issues/687)) ([9211679](https://github.com/yschimke/design-parity/commit/92116796867c953efd206e2d9cee5224ba6b3a59))
+* **deps:** update dependency puppeteer-core to v25.19.0 ([#669](https://github.com/yschimke/design-parity/issues/669)) ([83a65ba](https://github.com/yschimke/design-parity/commit/83a65ba515355d730a507e3b6e976b6ec522eb74))
+
 ## [1.18.0](https://github.com/yschimke/design-parity/compare/v1.17.0...v1.18.0) (2026-11-07)
 
 
