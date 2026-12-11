@@ -605,7 +605,7 @@ jobs:
       # at ~4 min instead of ~10. Read-only by default: N shards racing to write
       # one cache entry gains nothing, and a run triggered from a fork must not
       # write it at all.
-      - uses: gradle/actions/setup-gradle@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           cache-read-only: ${{ inputs.gradle-cache-read-only }}
 
