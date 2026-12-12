@@ -55,7 +55,7 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-      - uses: yschimke/renovate-config/.github/actions/release-please-guard@main # zizmor: ignore[unpinned-uses]
+      - uses: yschimke/renovate-config/.github/actions/release-please-guard@95d50bd8d37765d721e282a2c551832492cda098 # main
         if: ${{ !cancelled() }}
         with:
           outcome: ${{ steps.release.outcome }}
