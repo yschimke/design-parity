@@ -117,6 +117,7 @@ export function validatePolicy(policy) {
   validateFrame(policy.frame, errors, warnings);
   validateComposeSourceExport(policy.composeSourceExport, errors);
   validateDesignTokens(policy.designTokens, errors);
+  validateRemoteJson(policy.remoteJson, errors);
 
   if (policy.newDesign !== undefined) {
     if (!isObject(policy.newDesign)) {
@@ -219,6 +220,57 @@ export function validatePolicy(policy) {
  * those is an error here, before a render, rather than a token that quietly never appears.
  */
 export const DESIGN_TOKEN_KINDS = ["color", "number"];
+
+/**
+ * `remoteJson`: the Remote JSON lowerings a catalog declares for its own components, copied verbatim
+ * into `statusSemantics.remoteJson`. The UI builder (`RemoteJsonRecipeBook.of`) refuses a whole
+ * export for a malformed book, so its shape is checked here, before publishing; whether a recipe
+ * matches its component is the catalog's own test.
+ */
+export const REMOTE_JSON_SCHEMA = "compose-ui-builder-remote-json-recipes/v1";
+const REMOTE_JSON_PROPERTY_KINDS = ["string", "enum", "int", "bool"];
+const REMOTE_JSON_COLOR = /^#[0-9A-Fa-f]{8}$/;
+
+function validateRemoteJson(remoteJson, errors) {
+  if (remoteJson === undefined) return;
+  if (!isObject(remoteJson)) {
+    errors.push('"remoteJson" is an object: { schema, colors, recipes }');
+    return;
+  }
+  if (remoteJson.schema !== REMOTE_JSON_SCHEMA) {
+    errors.push(`"remoteJson.schema" is ${JSON.stringify(remoteJson.schema)}; the builder reads ${REMOTE_JSON_SCHEMA}`);
+  }
+  if (remoteJson.colors !== undefined) {
+    if (!isObject(remoteJson.colors)) errors.push('"remoteJson.colors" is an object of { name, value }');
+    else
+      for (const [key, color] of Object.entries(remoteJson.colors)) {
+        if (!isObject(color) || typeof color.name !== "string" || color.name.length === 0)
+          errors.push(`"remoteJson.colors.${key}" is { name, value }`);
+        else if (typeof color.value !== "string" || !REMOTE_JSON_COLOR.test(color.value))
+          errors.push(`"remoteJson.colors.${key}.value" is ${JSON.stringify(color.value)}; it is an #AARRGGBB literal`);
+      }
+  }
+  if (!isObject(remoteJson.recipes)) {
+    errors.push('"remoteJson.recipes" is an object keyed by builder component id');
+    return;
+  }
+  for (const [id, recipe] of Object.entries(remoteJson.recipes)) {
+    if (!isObject(recipe) || !isObject(recipe.body)) {
+      errors.push(`"remoteJson.recipes.${id}" has no "body" object`);
+      continue;
+    }
+    if (recipe.properties !== undefined) {
+      if (!isObject(recipe.properties)) errors.push(`"remoteJson.recipes.${id}.properties" is an object`);
+      else
+        for (const [name, kind] of Object.entries(recipe.properties)) {
+          if (!REMOTE_JSON_PROPERTY_KINDS.includes(kind))
+            errors.push(
+              `"remoteJson.recipes.${id}.properties.${name}" is ${JSON.stringify(kind)}; a kind is one of ${REMOTE_JSON_PROPERTY_KINDS.join(", ")}`,
+            );
+        }
+    }
+  }
+}
 
 function validateDesignTokens(designTokens, errors) {
   if (designTokens === undefined) return;

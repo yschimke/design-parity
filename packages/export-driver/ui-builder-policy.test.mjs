@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 
 import {
   FILE_TEMPLATES,
+  REMOTE_JSON_SCHEMA,
   SHELF_ROLES,
   STRUCTURAL_ROLES,
   WASM_ADAPTER_STATUSES,
@@ -720,4 +721,48 @@ test("design tokens: what the Theme panel would silently skip is an error here",
 
 test("design tokens: not an object with a tokens list is refused", () => {
   assert.ok(codes({ ...wellFormed(), designTokens: [] }).errors.some((e) => e.includes('"designTokens" is an object')));
+});
+
+test("remote json: a well-formed recipe book is accepted", () => {
+  const policy = {
+    ...wellFormed(),
+    remoteJson: {
+      schema: "compose-ui-builder-remote-json-recipes/v1",
+      colors: { primary: { name: "USER:WearM3.primary", value: "#FFE9DDFF" } },
+      recipes: {
+        "remote-m3/remote-card": { component: "column", properties: { click: "string" }, body: { column: {} } },
+      },
+    },
+  };
+  assert.deepEqual(codes(policy), { errors: [], warnings: [] });
+});
+
+test("remote json: a book the builder would refuse is an error", () => {
+  const { errors } = codes({
+    ...wellFormed(),
+    remoteJson: {
+      schema: "v0",
+      colors: { primary: { value: "#FFE9DDFF" } },
+      recipes: { "remote-m3/remote-card": { component: "column" }, "remote-m3/remote-text": { properties: { text: 1 }, body: {} } },
+    },
+  });
+  assert.ok(errors.some((e) => e.includes('"remoteJson.schema"')), errors.join("\n"));
+  assert.ok(errors.some((e) => e.includes('"remoteJson.colors.primary"')), errors.join("\n"));
+  assert.ok(errors.some((e) => e.includes('"remoteJson.recipes.remote-m3/remote-card" has no "body"')), errors.join("\n"));
+  assert.ok(errors.some((e) => e.includes("properties.text")), errors.join("\n"));
+  assert.ok(codes({ ...wellFormed(), remoteJson: [] }).errors.some((e) => e.includes('"remoteJson" is an object')));
+});
+
+test("remote json: a colour that is not #AARRGGBB, or a kind the builder does not know, is an error", () => {
+  const { errors } = codes({
+    ...wellFormed(),
+    remoteJson: {
+      schema: REMOTE_JSON_SCHEMA,
+      colors: { primary: { name: "USER:primary", value: "not a color" }, surface: { name: "USER:surface", value: "#FFFFFF" } },
+      recipes: { "remote-m3/remote-switch-button": { properties: { enabled: "boolean" }, body: {} } },
+    },
+  });
+  assert.ok(errors.some((e) => e.includes('"remoteJson.colors.primary.value"')), errors.join("\n"));
+  assert.ok(errors.some((e) => e.includes('"remoteJson.colors.surface.value"')), errors.join("\n"));
+  assert.ok(errors.some((e) => e.includes("properties.enabled") && e.includes('"boolean"')), errors.join("\n"));
 });
