@@ -228,6 +228,8 @@ export const DESIGN_TOKEN_KINDS = ["color", "number"];
  * matches its component is the catalog's own test.
  */
 export const REMOTE_JSON_SCHEMA = "compose-ui-builder-remote-json-recipes/v1";
+const REMOTE_JSON_PROPERTY_KINDS = ["string", "enum", "int", "bool"];
+const REMOTE_JSON_COLOR = /^#[0-9A-Fa-f]{8}$/;
 
 function validateRemoteJson(remoteJson, errors) {
   if (remoteJson === undefined) return;
@@ -242,8 +244,10 @@ function validateRemoteJson(remoteJson, errors) {
     if (!isObject(remoteJson.colors)) errors.push('"remoteJson.colors" is an object of { name, value }');
     else
       for (const [key, color] of Object.entries(remoteJson.colors)) {
-        if (!isObject(color) || typeof color.name !== "string" || color.name.length === 0 || typeof color.value !== "string")
+        if (!isObject(color) || typeof color.name !== "string" || color.name.length === 0)
           errors.push(`"remoteJson.colors.${key}" is { name, value }`);
+        else if (typeof color.value !== "string" || !REMOTE_JSON_COLOR.test(color.value))
+          errors.push(`"remoteJson.colors.${key}.value" is ${JSON.stringify(color.value)}; it is an #AARRGGBB literal`);
       }
   }
   if (!isObject(remoteJson.recipes)) {
@@ -259,7 +263,10 @@ function validateRemoteJson(remoteJson, errors) {
       if (!isObject(recipe.properties)) errors.push(`"remoteJson.recipes.${id}.properties" is an object`);
       else
         for (const [name, kind] of Object.entries(recipe.properties)) {
-          if (typeof kind !== "string") errors.push(`"remoteJson.recipes.${id}.properties.${name}" is a kind word`);
+          if (!REMOTE_JSON_PROPERTY_KINDS.includes(kind))
+            errors.push(
+              `"remoteJson.recipes.${id}.properties.${name}" is ${JSON.stringify(kind)}; a kind is one of ${REMOTE_JSON_PROPERTY_KINDS.join(", ")}`,
+            );
         }
     }
   }

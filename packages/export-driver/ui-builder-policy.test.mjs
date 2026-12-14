@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 
 import {
   FILE_TEMPLATES,
+  REMOTE_JSON_SCHEMA,
   SHELF_ROLES,
   STRUCTURAL_ROLES,
   WASM_ADAPTER_STATUSES,
@@ -750,4 +751,18 @@ test("remote json: a book the builder would refuse is an error", () => {
   assert.ok(errors.some((e) => e.includes('"remoteJson.recipes.remote-m3/remote-card" has no "body"')), errors.join("\n"));
   assert.ok(errors.some((e) => e.includes("properties.text")), errors.join("\n"));
   assert.ok(codes({ ...wellFormed(), remoteJson: [] }).errors.some((e) => e.includes('"remoteJson" is an object')));
+});
+
+test("remote json: a colour that is not #AARRGGBB, or a kind the builder does not know, is an error", () => {
+  const { errors } = codes({
+    ...wellFormed(),
+    remoteJson: {
+      schema: REMOTE_JSON_SCHEMA,
+      colors: { primary: { name: "USER:primary", value: "not a color" }, surface: { name: "USER:surface", value: "#FFFFFF" } },
+      recipes: { "remote-m3/remote-switch-button": { properties: { enabled: "boolean" }, body: {} } },
+    },
+  });
+  assert.ok(errors.some((e) => e.includes('"remoteJson.colors.primary.value"')), errors.join("\n"));
+  assert.ok(errors.some((e) => e.includes('"remoteJson.colors.surface.value"')), errors.join("\n"));
+  assert.ok(errors.some((e) => e.includes("properties.enabled") && e.includes('"boolean"')), errors.join("\n"));
 });
