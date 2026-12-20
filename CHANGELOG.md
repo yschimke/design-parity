@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.1](https://github.com/yschimke/design-parity/compare/v1.19.0...v1.19.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **export-driver:** accept float and color recipe property kinds ([#693](https://github.com/yschimke/design-parity/issues/693)) ([81ea2a5](https://github.com/yschimke/design-parity/commit/81ea2a5a0573ee59d313b8db0f653847a88fcf9b))
+
 ## [1.19.0](https://github.com/yschimke/design-parity/compare/v1.18.0...v1.19.0) (2026-12-14)
 
 
