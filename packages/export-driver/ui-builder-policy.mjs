@@ -228,7 +228,12 @@ export const DESIGN_TOKEN_KINDS = ["color", "number"];
  * matches its component is the catalog's own test.
  */
 export const REMOTE_JSON_SCHEMA = "compose-ui-builder-remote-json-recipes/v1";
-const REMOTE_JSON_PROPERTY_KINDS = ["string", "enum", "int", "bool"];
+/**
+ * The property kinds a recipe may declare: `RemoteJsonRecipeBook.Recipe.properties` in
+ * compose-ui-builder (`string`, `enum`, `int`, `float`, `bool`, `color`). `float` is a number
+ * property `$number` and `{{number:…}}` read; `color` a `#RRGGBB`/`#AARRGGBB` literal `$color` reads.
+ */
+export const REMOTE_JSON_PROPERTY_KINDS = ["string", "enum", "int", "float", "bool", "color"];
 const REMOTE_JSON_COLOR = /^#[0-9A-Fa-f]{8}$/;
 
 function validateRemoteJson(remoteJson, errors) {
