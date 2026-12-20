@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 
 import {
   FILE_TEMPLATES,
+  REMOTE_JSON_PROPERTY_KINDS,
   REMOTE_JSON_SCHEMA,
   SHELF_ROLES,
   STRUCTURAL_ROLES,
@@ -751,6 +752,22 @@ test("remote json: a book the builder would refuse is an error", () => {
   assert.ok(errors.some((e) => e.includes('"remoteJson.recipes.remote-m3/remote-card" has no "body"')), errors.join("\n"));
   assert.ok(errors.some((e) => e.includes("properties.text")), errors.join("\n"));
   assert.ok(codes({ ...wellFormed(), remoteJson: [] }).errors.some((e) => e.includes('"remoteJson" is an object')));
+});
+
+test("remote json: every property kind the builder's recipe book reads is accepted", () => {
+  assert.deepEqual(REMOTE_JSON_PROPERTY_KINDS, ["string", "enum", "int", "float", "bool", "color"]);
+  const properties = Object.fromEntries(REMOTE_JSON_PROPERTY_KINDS.map((kind) => [`p_${kind}`, kind]));
+  const policy = {
+    ...wellFormed(),
+    remoteJson: {
+      schema: REMOTE_JSON_SCHEMA,
+      recipes: {
+        "ha-cards/bar-meter": { properties: { value: "float", color: "color", label: "string" }, body: { box: {} } },
+        "ha-cards/every-kind": { properties, body: { box: {} } },
+      },
+    },
+  };
+  assert.deepEqual(codes(policy), { errors: [], warnings: [] });
 });
 
 test("remote json: a colour that is not #AARRGGBB, or a kind the builder does not know, is an error", () => {
