@@ -30,6 +30,10 @@ on:
         description: JDK used for the app candidate build (the UID renderer has its own pinned image).
         type: string
         default: 21.0.12+101.0.LTS
+    secrets:
+      coo-maven-token:
+        description: "Optional read token for the coo.ee Maven cache, used only by yschimke's repositories."
+        required: false
 
 permissions:
   contents: read
@@ -51,6 +55,14 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ inputs.java-version }}
+      # Maven Central answers runners with HTTP 429 under load; Google's mirror of it doesn't. The
+      # coo.ee cache is only for yschimke's own repositories: other callers depend on nothing hosted.
+      - uses: yschimke/renovate-config/.github/actions/gradle-central-mirror@main # zizmor: ignore[unpinned-uses]
+        with:
+          coo-maven-cached: ${{ github.repository_owner == 'yschimke' }}
+          coo-maven-url: ${{ vars.COO_MAVEN_URL }}
+          coo-maven-user: ${{ vars.COO_MAVEN_USER }}
+          coo-maven-token: ${{ secrets.coo-maven-token }}
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Check interactions and render candidate matrix
         # This is trusted executable configuration, not untrusted PR metadata.
