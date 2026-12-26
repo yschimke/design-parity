@@ -57,7 +57,7 @@ jobs:
           java-version: ${{ inputs.java-version }}
       # Maven Central answers runners with HTTP 429 under load; Google's mirror of it doesn't. The
       # coo.ee cache is only for yschimke's own repositories: other callers depend on nothing hosted.
-      - uses: yschimke/renovate-config/.github/actions/gradle-central-mirror@main # zizmor: ignore[unpinned-uses]
+      - uses: yschimke/renovate-config/.github/actions/gradle-central-mirror@8b256dc83370649c0b65db0713c855f1948772c6 # main
         with:
           coo-maven-cached: ${{ github.repository_owner == 'yschimke' }}
           coo-maven-url: ${{ vars.COO_MAVEN_URL }}
