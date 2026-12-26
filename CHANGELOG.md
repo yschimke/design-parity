@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.2](https://github.com/yschimke/design-parity/compare/v1.19.1...v1.19.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** update dependency ajv to v8.21.0 ([#697](https://github.com/yschimke/design-parity/issues/697)) ([4822362](https://github.com/yschimke/design-parity/commit/482236204775de033e46a8d4ca14b18ff54ca1d7))
+
 ## [1.19.1](https://github.com/yschimke/design-parity/compare/v1.19.0...v1.19.1) (2026-12-20)
 
 
