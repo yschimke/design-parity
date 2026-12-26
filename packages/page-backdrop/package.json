@@ -28,7 +28,7 @@
     "@design-parity/adapter-figma": "^0.1.24"
   },
   "devDependencies": {
-    "ajv": "8.20.0"
+    "ajv": "8.21.0"
   },
   "repository": {
     "type": "git",
